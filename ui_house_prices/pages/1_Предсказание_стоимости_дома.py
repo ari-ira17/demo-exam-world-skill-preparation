@@ -10,8 +10,8 @@ if file is not None:
     raw = pd.read_csv(file)
     raw = raw.drop(columns=["Id"], errors="ignore")
     y_actual = raw.pop("SalePrice") if "SalePrice" in raw.columns else None
-    model = load("models/catboost_regressor_saleprice.joblib")
-    mappings = load("models/saleprices_category_mappings.joblib")
+    model = load("../models/catboost_regressor_saleprice.joblib")
+    mappings = load("../models/saleprices_category_mappings.joblib")
 
     features = list(model.feature_names_in_)
     missing = [col for col in features if col not in raw.columns]
